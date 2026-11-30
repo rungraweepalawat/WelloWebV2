@@ -1393,6 +1393,14 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
  #home #monthly-services .package-benefits li{line-height:1.6}
 }
 </style>
+<style>
+#home #services .wello-release-section-head{flex-wrap:wrap}
+#services .service-motion-toggle{min-height:44px;padding:7px 14px;border:1px solid #ffffff8a;border-radius:999px;background:transparent;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+#services .service-motion-toggle[hidden]{display:none}
+#services .service-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#home #service-track.is-auto-scrolling{scroll-snap-type:none;scroll-behavior:auto}
+@media(max-width:760px){#home #services .wello-release-section-head{gap:8px;margin-bottom:14px}}
+</style>
 </head>
 <body>
 <style id="wello-functional-mockup-v5">
@@ -1454,7 +1462,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 </div>
 </div></section>
 <section class="services" id="services" aria-labelledby="all-services-title">
-<div class="wrap wello-release-section-head"><h2 id="all-services-title">บริการออกแบบและคอนเทนต์</h2></div>
+<div class="wrap wello-release-section-head"><h2 id="all-services-title">บริการออกแบบและคอนเทนต์</h2><button class="service-motion-toggle" type="button" aria-controls="service-track" hidden>หยุดเลื่อน</button></div>
 <ul class="track" id="service-track" tabindex="0" aria-label="เลื่อนดูรายการบริการ">
 <li><a class="tile" href="#graphic-monthly-plan"><strong>กราฟิกรายเดือน</strong></a></li>
 <li><a class="tile" href="https://rungraweepalawat.wixsite.com/my-site" target="_blank" rel="noopener noreferrer"><strong>คอนเทนต์รายเดือน</strong></a></li>
@@ -4878,6 +4886,97 @@ document.querySelectorAll(".wello-approved details.menu a").forEach(link => {
     if (image.complete) center();
     else image.addEventListener('load', center, { once: true });
   });
+})();
+</script>
+<script>
+(() => {
+  const track = document.getElementById('service-track');
+  const toggle = document.querySelector('#services .service-motion-toggle');
+  if (!track || !toggle || !('IntersectionObserver' in window)) return;
+  const cards = Array.from(track.children);
+  if (!cards.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let copies = [], visible = false, paused = false, hovered = false;
+  let resumeAfter = 0, wake, frame = 0, last = 0, carry = 0;
+
+  function animate(now) {
+    if (!last) last = now;
+    carry += Math.min(now - last, 50) * 0.024;
+    last = now;
+    const step = Math.floor(carry);
+    if (step) {
+      carry -= step;
+      const cycle = copies[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      if (cycle > 0) track.scrollLeft = (track.scrollLeft + step) % cycle;
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function sync() {
+    const playing = copies.length && visible && !document.hidden && !paused && !hovered &&
+      !track.matches(':focus-within') && performance.now() >= resumeAfter;
+    track.classList.toggle('is-auto-scrolling', Boolean(playing));
+    if (playing && !frame) frame = requestAnimationFrame(animate);
+    if (!playing && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = 0;
+      carry = 0;
+    }
+  }
+
+  function layout() {
+    const width = cards.at(-1).getBoundingClientRect().right - cards[0].getBoundingClientRect().left;
+    const available = track.clientWidth - parseFloat(getComputedStyle(track).paddingLeft) -
+      parseFloat(getComputedStyle(track).paddingRight);
+    const enabled = width > available + 2 && !reduced.matches;
+    if (enabled && !copies.length) {
+      copies = cards.map(card => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelector('a').tabIndex = -1;
+        copy.style.setProperty('--approved-art', getComputedStyle(card).getPropertyValue('--approved-art'));
+        track.append(copy);
+        return copy;
+      });
+    } else if (!enabled && copies.length) {
+      copies.forEach(copy => copy.remove());
+      copies = [];
+    }
+    toggle.hidden = !enabled;
+    sync();
+  }
+
+  function pauseForInteraction() {
+    resumeAfter = performance.now() + 3800;
+    clearTimeout(wake);
+    wake = setTimeout(sync, 3850);
+    sync();
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? 'เริ่มเลื่อน' : 'หยุดเลื่อน';
+    sync();
+  });
+  track.addEventListener('pointerenter', event => {
+    hovered = event.pointerType === 'mouse';
+    sync();
+  });
+  track.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  track.addEventListener('pointerdown', pauseForInteraction, { passive: true });
+  track.addEventListener('wheel', pauseForInteraction, { passive: true });
+  track.addEventListener('focusin', sync);
+  track.addEventListener('focusout', () => requestAnimationFrame(sync));
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', layout);
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(track);
+  else window.addEventListener('resize', layout);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }, { threshold: 0.2 }).observe(track);
+  layout();
 })();
 </script>
 </body>
