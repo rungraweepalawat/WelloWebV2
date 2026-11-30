@@ -1335,6 +1335,25 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 #home #articles .wello-editorial-reader :is(h2,h3,p,li){word-break:normal!important;overflow-wrap:normal!important}
 
 </style>
+<style>
+@media (max-width:760px) {
+  #home .wello-approved .bar-inner { width:calc(100% - 36px); min-height:64px; gap:10px; }
+  #home .wello-approved .menu summary { display:grid; place-items:center; min-width:44px; min-height:44px; }
+  #home .wello-approved .line { display:inline-flex; align-items:center; min-height:44px; padding-inline:12px; font-size:13px; }
+  #home #creative-services #creative-hero-title { font-size:clamp(27px,7.6vw,38px)!important; line-height:1.28!important; }
+  #home #creative-services .hero-copy { padding-block:27px 20px; }
+  #home #creative-services.wello-release-hero img { aspect-ratio:1.45; object-fit:cover; object-position:77% 43%; }
+  #home #services .track { grid-auto-columns:min(76%,310px); gap:12px; }
+  #home #articles .wello-editorial-inner { width:calc(100% - 36px); }
+  #home #articles .wello-editorial-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
+  #home #articles .wello-editorial-card[data-slot] { grid-column:1; grid-row:auto; margin-top:0; }
+  #home #articles .wello-editorial-cover { aspect-ratio:4/3; }
+  #home #articles .wello-editorial-open > strong { font-size:clamp(17px,4.7vw,22px); }
+  #home #articles .wello-editorial-phrase { white-space:normal; }
+  #home #monthly-services .monthly-plan-card { min-width:0; }
+  #home #monthly-services .package-cta { min-height:44px; }
+}
+</style>
 </head>
 <body>
 <style id="wello-functional-mockup-v5">
@@ -1459,17 +1478,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 })();
 </script>
 </div>
-<section class="wello-front-section" aria-labelledby="wello-work-title">
-  <div class="wello-front-wrap">
-    <h2 id="wello-work-title">ผลงานเด่น</h2>
-    <div class="wello-front-grid">
-      <figure><img src="https://static.wixstatic.com/media/13fa08_f431e42aacde4fc9aad4d49b7e738d8f~mv2.jpg/v1/fill/w_600,h_500,al_c,q_85/13fa08_f431e42aacde4fc9aad4d49b7e738d8f~mv2.jpg" width="600" height="500" loading="lazy" decoding="async" alt="ตัวอย่างงานกราฟิก JINNY"><figcaption>JINNY</figcaption></figure>
-      <figure><img src="https://static.wixstatic.com/media/13fa08_2b37ecf1dd6a43c596c23cd483a5f4f9~mv2.jpg/v1/fill/w_600,h_500,al_c,q_85/13fa08_2b37ecf1dd6a43c596c23cd483a5f4f9~mv2.jpg" width="600" height="500" loading="lazy" decoding="async" alt="ตัวอย่างงานกราฟิก MARU"><figcaption>MARU</figcaption></figure>
-      <figure><img src="https://static.wixstatic.com/media/13fa08_778b643bbd7148d4baa694a6553dae32~mv2.jpg/v1/fill/w_600,h_500,al_c,q_85/13fa08_778b643bbd7148d4baa694a6553dae32~mv2.jpg" width="600" height="500" loading="lazy" decoding="async" alt="ตัวอย่างงานออกแบบบรรจุภัณฑ์"><figcaption>ออกแบบบรรจุภัณฑ์</figcaption></figure>
-    </div>
-    <a class="wello-front-more" href="https://rungraweepalawat.wixsite.com/my-site" target="_blank" rel="noopener noreferrer">ดูผลงานทั้งหมด</a>
-  </div>
-</section>
+
 <section aria-label="OUR CLIENTS" class="trusted-brands-v7" id="trusted-brands">
 <div class="container trusted-v7-head">
 <div class="trusted-v7-eyebrow">TRUSTED BY</div>
@@ -1492,54 +1501,47 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
     <div class="eyebrow">แพ็กเกจรายเดือนที่ยืดหยุ่น</div>
     <h3 id="monthly-pricing-title">แพ็กเกจกราฟิกและคอนเทนต์รายเดือน</h3>
   </div>
-  <p>ดูราคา จำนวนโพสต์ และต้นทุนเฉลี่ยได้ชัดเจนก่อนเลือกแพ็กเกจ</p>
+  <p>เปรียบเทียบจำนวนชิ้นงานและสิ่งที่รวมในแต่ละแพ็กเกจ</p>
 </div>
 <div class="monthly-plan-grid monthly-pricing-grid">
   <article id="graphic-monthly-plan" class="monthly-plan-card pricing-card pricing-card-blue">
     <div class="plan-number">แพ็กเกจ 01 <span class="pricing-type">ออกแบบกราฟิก</span></div>
     <h4>กราฟิกพร้อมใช้</h4>
     <p class="pricing-summary">สำหรับธุรกิจที่มีหัวข้อพร้อม และต้องการคนช่วยออกแบบให้งานสื่อสารดูเป็นมืออาชีพ</p>
-    <div class="package-price-line"><strong>฿3,500</strong><span>/ เดือน</span></div>
-    <div class="package-average"><span>เฉลี่ยต่อภาพ</span><strong>฿700 <small>/ ภาพ</small></strong></div>
     <ul class="package-benefits">
       <li>ออกแบบกราฟิก 5 ภาพ/เดือน</li>
       <li>ออกแบบตาม CI และแนวทางแบรนด์</li>
       <li>ไฟล์ JPG/PNG พร้อมใช้งาน</li>
       <li>แก้ไขได้ 2 รอบต่อชิ้นงาน</li>
     </ul>
-    <a class="plan-link package-cta" href="#contact">เลือกแพ็กเกจนี้ </a>
+    <a class="plan-link package-cta" href="#contact">สอบถามแพ็กเกจนี้</a>
   </article>
   <article id="content-monthly-plan" class="monthly-plan-card pricing-card pricing-card-pink monthly-plan-highlight">
     <div class="plan-number">แพ็กเกจ 02 <span class="pricing-type">กราฟิก + คอนเทนต์</span><span class="pricing-popular">ยอดนิยม</span></div>
     <h4>คอนเทนต์พร้อมโพสต์</h4>
     <p class="pricing-summary">มีทั้งภาพและข้อความ ให้แบรนด์สื่อสารได้ต่อเนื่องโดยไม่ต้องเริ่มคิดใหม่ทุกโพสต์</p>
-    <div class="package-price-line"><strong>฿5,500</strong><span>/ เดือน</span></div>
-    <div class="package-average"><span>เฉลี่ยต่อโพสต์ รวมกราฟิกและแคปชัน</span><strong>฿1,100 <small>/ โพสต์</small></strong></div>
     <ul class="package-benefits">
       <li>ออกแบบกราฟิก 5 ภาพ/เดือน</li>
       <li>คิดหัวข้อคอนเทนต์และเขียนแคปชันครบ 5 โพสต์</li>
       <li>วางธีมและทิศทางการสื่อสารรายเดือน</li>
       <li>แก้ไขได้ 2 รอบต่อชิ้นงาน</li>
     </ul>
-    <a class="plan-link package-cta" href="#contact">เลือกแพ็กเกจนี้ </a>
+    <a class="plan-link package-cta" href="#contact">สอบถามแพ็กเกจนี้</a>
   </article>
   <article class="monthly-plan-card pricing-card pricing-card-yellow">
     <div class="plan-number">แพ็กเกจ 03 <span class="pricing-type">แผนคอนเทนต์รายเดือน</span><span class="pricing-value-badge">คุ้มค่ากว่า</span></div>
     <h4>คอนเทนต์เติบโต</h4>
     <p class="pricing-summary">เหมาะกับแบรนด์ที่ต้องการคอนเทนต์อย่างสม่ำเสมอ พร้อมแผนสื่อสารที่ชัดเจนขึ้น</p>
-    <div class="package-price-line"><strong>฿9,900</strong><span>/ เดือน</span></div>
-    <div class="package-average"><span>เฉลี่ยต่อโพสต์ รวมกราฟิกและแคปชัน</span><strong>฿990 <small>/ โพสต์</small></strong></div>
-    <div class="package-savings"><b>ประหยัด ฿1,100/เดือน</b><span>เมื่อเทียบกับ คอนเทนต์พร้อมโพสต์ 2 แพ็กเกจ</span></div>
     <ul class="package-benefits">
       <li>ออกแบบกราฟิก 10 ภาพ/เดือน</li>
       <li>คิดหัวข้อและเขียนแคปชันครบ 10 โพสต์</li>
       <li>วางเสาหลักคอนเทนต์และแผนคอนเทนต์รายเดือน</li>
       <li>คุมโทนการสื่อสารให้ภาพรวมของแบรนด์สม่ำเสมอ</li>
     </ul>
-    <a class="plan-link package-cta" href="#contact">เลือกแพ็กเกจนี้ </a>
+    <a class="plan-link package-cta" href="#contact">สอบถามแพ็กเกจนี้</a>
   </article>
 </div>
-<p class="monthly-note pricing-disclaimer">ราคาเฉลี่ยคำนวณจากราคารวมต่อแพ็กเกจ • ขอบเขตงานและกำหนดส่งจะสรุปให้ชัดเจนก่อนเริ่มงาน • งานที่มีความซับซ้อนหรืออยู่นอกขอบเขตสามารถประเมินราคาแยกได้</p>
+<p class="monthly-note pricing-disclaimer">ขอบเขตงานและกำหนดส่งจะสรุปให้ชัดเจนก่อนเริ่มงาน ติดต่อเราเพื่อขอใบเสนอราคาตามรายละเอียดงานของคุณค่ะ</p>
 <div class="monthly-bottom-cta"><div><strong>ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะกับธุรกิจของคุณ?</strong><span>เล่าเป้าหมายและจำนวนงานที่ต้องการ แล้วให้เราช่วยแนะนำแพ็กเกจได้</span></div><a href="#contact">ปรึกษาแพ็กเกจรายเดือน </a></div></div>
 </div>
 </section>
