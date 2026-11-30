@@ -1398,7 +1398,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 #services .service-motion-toggle{min-height:44px;padding:7px 14px;border:1px solid #ffffff8a;border-radius:999px;background:transparent;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
 #services .service-motion-toggle[hidden]{display:none}
 #services .service-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#home #service-track.is-auto-scrolling{scroll-snap-type:none;scroll-behavior:auto}
+#home #services:has(.service-motion-toggle:not([hidden])) #service-track{scroll-snap-type:none;scroll-behavior:auto}
 @media(max-width:760px){#home #services .wello-release-section-head{gap:8px;margin-bottom:14px}}
 </style>
 </head>
