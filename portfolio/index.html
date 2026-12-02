@@ -20,23 +20,46 @@
     </header>
 
     <section class="brand-project" id="cp" aria-labelledby="cp-title">
-      <h2 id="cp-title"><a href="cp/">CP</a></h2>
-      <a class="work-cover" href="cp/"><img src="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png" alt="ดูผลงานแบรนด์ CP" decoding="async"></a>
+      <h2 id="cp-title">CP</h2>
+      <a class="work-cover work-image" href="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png"><img src="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png" alt="ภาพตัวอย่างผลงานแบรนด์ CP" decoding="async"></a>
     </section>
 
     <section class="brand-project" id="maru" aria-labelledby="maru-title">
-      <h2 id="maru-title"><a href="maru/">MARU Laundry</a></h2>
+      <h2 id="maru-title">MARU Laundry</h2>
       <ul class="work-grid">
-        <li><a href="maru/images/japanese-style-franchise.jpg"><img src="maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" loading="lazy" decoding="async"></a></li>
-        <li><a href="maru/images/wash-dry-franchise.jpg"><img src="maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" loading="lazy" decoding="async"></a></li>
-        <li><a href="maru/images/new-generation-franchise.jpg"><img src="maru/images/new-generation-franchise.jpg" width="1040" height="1300" alt="กราฟิกแฟรนไชส์ซักถูกใจคนรุ่นใหม่" loading="lazy" decoding="async"></a></li>
-        <li><a href="maru/images/franchise-inquiry.jpg"><img src="maru/images/franchise-inquiry.jpg" width="1040" height="1300" alt="กราฟิกชวนสอบถามเรื่องแฟรนไชส์ MARU Laundry" loading="lazy" decoding="async"></a></li>
-        <li><a href="maru/images/nakhon-pathom-branch.jpg"><img src="maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="กราฟิกแนะนำร้านสะดวกซักสาขาถนนจันทรคามพิทักษ์ นครปฐม" loading="lazy" decoding="async"></a></li>
-        <li><a href="maru/images/new-year-franchise.jpg"><img src="maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/japanese-style-franchise.jpg"><img src="maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/wash-dry-franchise.jpg"><img src="maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/new-generation-franchise.jpg"><img src="maru/images/new-generation-franchise.jpg" width="1040" height="1300" alt="กราฟิกแฟรนไชส์ซักถูกใจคนรุ่นใหม่" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/franchise-inquiry.jpg"><img src="maru/images/franchise-inquiry.jpg" width="1040" height="1300" alt="กราฟิกชวนสอบถามเรื่องแฟรนไชส์ MARU Laundry" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/nakhon-pathom-branch.jpg"><img src="maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="กราฟิกแนะนำร้านสะดวกซักสาขาถนนจันทรคามพิทักษ์ นครปฐม" loading="lazy" decoding="async"></a></li>
+        <li><a class="work-image" href="maru/images/new-year-franchise.jpg"><img src="maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" loading="lazy" decoding="async"></a></li>
       </ul>
     </section>
 
     <p class="portfolio-more"><a href="https://rungraweepalawat.wixsite.com/my-site">ดูผลงานแบรนด์อื่นบน Wix</a></p>
   </main>
+  <dialog class="work-viewer" aria-label="ดูภาพผลงานขนาดเต็ม">
+    <form method="dialog"><button type="submit">ปิดภาพ</button></form>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector('.work-viewer');
+    if (typeof viewer.showModal === 'function') {
+      const preview = viewer.querySelector('img');
+      for (const link of document.querySelectorAll('.work-image')) {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          preview.src = link.href;
+          preview.alt = link.querySelector('img').alt;
+          viewer.showModal();
+        });
+      }
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+      viewer.addEventListener('close', () => preview.removeAttribute('src'));
+    }
+  </script>
 </body>
 </html>
