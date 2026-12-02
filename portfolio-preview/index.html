@@ -48,7 +48,7 @@
       .artwork-grid li:hover, .artwork-grid li:focus-within { z-index:2; }
     }
     .artwork, .artwork img { display:block; width:100%; border-radius:clamp(16px, 2.1vw, 28px); }
-    .artwork { overflow:hidden; border:1px solid #fff; background:#edf3ff; }
+    .artwork { overflow:hidden; background:#edf3ff; }
     .artwork img { height:auto; }
     .more-works { display:flex; width:max-content; margin:24px auto 0; }
     [hidden] { display:none !important; }
@@ -72,6 +72,29 @@
     @media (max-width:390px) {
       .portfolio-pill { padding-inline:14px; font-size:13px; }
     }
+    .artwork-viewport { width:min(100%, 1100px); margin-inline:auto; }
+    .artwork-copy, .motion-control { display:none; }
+    @keyframes scroll-artwork-right {
+      from { transform:translateX(-50%); }
+      to { transform:translateX(0); }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .has-motion:not(.is-expanded) .motion-control { display:flex; width:max-content; margin:18px auto 0; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-viewport { overflow:hidden; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-track { display:flex; width:200%; animation:scroll-artwork-right 36s linear infinite; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-grid { flex:0 0 50%; width:50%; margin:0; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-copy { display:grid; }
+      .has-motion.is-paused .artwork-track,
+      body:has(.viewer[open]) .artwork-track { animation-play-state:paused; }
+    }
+    @media (hover:hover) {
+      .artwork-viewport:hover .artwork-track { animation-play-state:paused; }
+    }
+    @media (max-width:570px) and (prefers-reduced-motion:no-preference) {
+      .has-motion:not(.is-still, .is-expanded) .artwork-track { width:1200%; animation-duration:72s; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-grid { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:0; }
+      .has-motion:not(.is-still, .is-expanded) .artwork-grid li { padding-inline:8px; }
+    }
   </style>
 </head>
 <body>
@@ -89,14 +112,19 @@
         </div>
         <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
-          <ul class="artwork-grid" id="maru-gallery">
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/new-generation-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/new-generation-franchise.jpg" width="1040" height="1300" alt="กราฟิกแฟรนไชส์ซักถูกใจคนรุ่นใหม่" decoding="async"></a></li>
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/franchise-inquiry.jpg"><img src="https://wellodocs.com/portfolio/maru/images/franchise-inquiry.jpg" width="1040" height="1300" alt="กราฟิกชวนสอบถามเรื่องแฟรนไชส์ MARU Laundry" decoding="async" loading="lazy"></a></li>
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/nakhon-pathom-branch.jpg"><img src="https://wellodocs.com/portfolio/maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="กราฟิกโปรโมตร้านสะดวกซัก MARU Laundry สาขานครปฐม" decoding="async" loading="lazy"></a></li>
-        <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/new-year-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" decoding="async" loading="lazy"></a></li>
-          </ul>
+          <div class="artwork-viewport">
+            <div class="artwork-track">
+              <ul class="artwork-grid" id="maru-gallery">
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/new-generation-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/new-generation-franchise.jpg" width="1040" height="1300" alt="กราฟิกแฟรนไชส์ซักถูกใจคนรุ่นใหม่" decoding="async"></a></li>
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/franchise-inquiry.jpg"><img src="https://wellodocs.com/portfolio/maru/images/franchise-inquiry.jpg" width="1040" height="1300" alt="กราฟิกชวนสอบถามเรื่องแฟรนไชส์ MARU Laundry" decoding="async" loading="lazy"></a></li>
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/nakhon-pathom-branch.jpg"><img src="https://wellodocs.com/portfolio/maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="กราฟิกโปรโมตร้านสะดวกซัก MARU Laundry สาขานครปฐม" decoding="async" loading="lazy"></a></li>
+                <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/new-year-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" decoding="async" loading="lazy"></a></li>
+              </ul>
+            </div>
+          </div>
+          <button class="portfolio-pill motion-control" type="button" aria-controls="maru-gallery" hidden>หยุดเลื่อนภาพ</button>
           <button class="portfolio-pill more-works" type="button" aria-controls="maru-gallery" aria-expanded="false" hidden>More+</button>
         </div>
       </section>
@@ -114,12 +142,40 @@
       extra.forEach(item => { item.hidden = true; });
       button.hidden = false;
       button.addEventListener('click', () => {
+        button.closest('.gallery-section').classList.add('is-expanded');
         extra.forEach(item => { item.hidden = false; });
         button.setAttribute('aria-expanded', 'true');
         extra[0].querySelector('a').focus();
         button.hidden = true;
       });
     }
+
+    const gallery = document.querySelector('.gallery-section');
+    const motion = gallery.querySelector('.motion-control');
+    const track = gallery.querySelector('.artwork-track');
+    const original = track.querySelector('.artwork-grid');
+    const copy = original.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.classList.add('artwork-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('li:nth-child(n + 7)').forEach(item => item.remove());
+    copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+    track.prepend(copy);
+
+    gallery.classList.add('has-motion');
+    motion.hidden = false;
+    motion.addEventListener('click', () => {
+      const wasStopped = gallery.classList.contains('is-paused') || gallery.classList.contains('is-still');
+      gallery.classList.remove('is-still');
+      gallery.classList.toggle('is-paused', !wasStopped);
+      motion.textContent = wasStopped ? 'หยุดเลื่อนภาพ' : 'เล่นต่อ';
+    });
+    original.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) {
+        gallery.classList.add('is-still');
+        motion.textContent = 'เล่นต่อ';
+      }
+    });
 
     const viewer = document.querySelector('.viewer');
     if (typeof viewer.showModal === 'function') {
