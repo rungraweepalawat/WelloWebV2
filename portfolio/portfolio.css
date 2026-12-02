@@ -28,22 +28,10 @@ body.portfolio {
   scroll-margin-top: 1.25rem;
 }
 
-.brand-project + .brand-project {
-  margin-top: clamp(2.75rem, 7vw, 6rem);
-  border-top: 1px solid #dce6f7;
-  padding-top: clamp(2.5rem, 6vw, 4.5rem);
-}
-
 .brand-project h2 {
   font-size: clamp(1.5rem, 3.6vw, 2rem);
   text-align: center;
   margin-bottom: 1.25rem;
-}
-
-.work-cover {
-  display: block;
-  width: min(100%, 720px);
-  margin-inline: auto;
 }
 
 .work-grid {
@@ -59,14 +47,8 @@ body.portfolio {
   display: block;
 }
 
-.work-grid img,
-.work-cover img {
+.work-grid img {
   height: auto;
-}
-
-.portfolio-more {
-  margin: 2.5rem 0 0;
-  text-align: center;
 }
 
 @media (max-width: 760px) {
@@ -124,49 +106,69 @@ body.portfolio {
 .featured-project {
   --project-blue: #022cb7;
   --project-navy: #08266d;
-  --project-pink: #ffd6e5;
+  --project-pink: #ffc7dd;
+  --image-radius: 26px;
 }
 
 .project-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
-  border-radius: clamp(18px, 3vw, 30px);
+  min-height: clamp(350px, 44vw, 460px);
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  border-radius: var(--image-radius);
   overflow: hidden;
-  background: var(--project-navy);
+  background: #dce8ff;
 }
 
 .project-hero-copy {
+  z-index: 1;
   align-self: center;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  color: #fff;
+  margin: clamp(1rem, 3.2vw, 2.5rem);
+  margin-right: 0;
+  padding: clamp(1.4rem, 3.6vw, 2.7rem);
+  border-radius: 20px;
+  background: rgb(239 246 255 / .94);
+  box-shadow: 0 12px 40px rgb(8 38 109 / .12);
 }
 
 .project-hero-copy h2 {
-  color: inherit;
-  font-size: clamp(2rem, 5.2vw, 4.35rem);
-  line-height: 1.12;
+  color: var(--project-navy);
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  line-height: 1.08;
   text-align: left;
-  margin: 0 0 .7rem;
+  margin: 0 0 .85rem;
 }
 
 .project-hero-copy p {
-  max-width: 28ch;
-  margin: 0 0 1.4rem;
+  max-width: 30ch;
+  margin: 0 0 1.25rem;
+  color: #34496d;
 }
 
 .project-hero-media {
-  display: grid;
-  place-items: center;
-  padding: clamp(1rem, 3vw, 2rem);
-  background: linear-gradient(135deg, #e7efff, #d3e0ff 70%, #f8dce9);
+  grid-column: 2;
+  min-width: 0;
 }
 
 .project-hero-media a {
   display: block;
-  width: min(100%, 265px);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 12px 28px rgb(8 38 109 / .18);
+  position: absolute;
+  inset: 0 0 0 35%;
+}
+
+.project-hero-media a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #dce8ff, transparent 33%);
+  pointer-events: none;
+}
+
+.project-hero-media img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
 }
 
 .project-action {
@@ -183,17 +185,15 @@ body.portfolio {
 }
 
 .project-action:hover {
-  background: #ffbcd7;
+  background: #ffb4d1;
 }
 
-.project-action:focus-visible,
 .project-hero-media a:focus-visible {
-  outline: 3px solid #f76595;
-  outline-offset: 4px;
+  outline-offset: -4px;
 }
 
 .work-heading {
-  margin: clamp(1.6rem, 4vw, 3rem) 0 1rem;
+  margin: clamp(1.8rem, 4vw, 3rem) 0 1rem;
   color: var(--project-navy);
   font-size: clamp(1.35rem, 2.8vw, 1.8rem);
   scroll-margin-top: 1.25rem;
@@ -203,10 +203,19 @@ body.portfolio {
   gap: clamp(.75rem, 2vw, 1.25rem);
 }
 
+.featured-project .work-grid li,
+.featured-project .work-grid a,
+.featured-project .work-grid img {
+  border-radius: var(--image-radius);
+}
+
 .featured-project .work-grid a {
   overflow: hidden;
-  border-radius: clamp(12px, 2vw, 20px);
   background: #edf3ff;
+}
+
+.featured-project .work-grid a:focus-visible {
+  outline-offset: 3px;
 }
 
 .more-works {
@@ -225,12 +234,29 @@ body.portfolio {
   display: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .project-hero {
     grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .project-hero-copy {
+    align-self: auto;
+    margin: 1rem;
+    box-shadow: none;
+  }
+
+  .project-hero-media {
+    grid-column: 1;
   }
 
   .project-hero-media a {
-    width: min(100%, 230px);
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-hero-media a::after {
+    content: none;
   }
 }
