@@ -18,11 +18,12 @@
     .wordmark { color:var(--navy); font-size:clamp(1.65rem, 4vw, 2rem); font-weight:800; letter-spacing:-.04em; line-height:1; }
     .wordmark span { color:#bb2467; }
     .nav-contact { color:var(--navy); font-size:.9rem; font-weight:700; }
-    .brand-hero { position:relative; isolation:isolate; display:grid; align-items:stretch; min-height:clamp(350px, 43vw, 478px); border-radius:26px; overflow:hidden; background:#b9d9f6; }
-    .brand-cover { position:absolute; z-index:-1; inset:0; height:100%; object-fit:cover; object-position:50% 47%; }
-    .brand-panel { align-self:stretch; display:flex; flex-direction:column; justify-content:center; width:min(48%, 465px); padding:clamp(24px, 4.2vw, 56px); background:linear-gradient(135deg, rgb(221 235 255 / .96), rgb(250 237 246 / .87)); border-radius:0 22px 22px 0; backdrop-filter:blur(12px); }
-    .brand-panel h1 { margin:0 0 .6rem; color:var(--navy); font-size:clamp(2.2rem, 5.4vw, 4.35rem); line-height:1.04; letter-spacing:-.045em; }
-    .brand-panel p { max-width:26ch; margin:0 0 1.4rem; line-height:1.6; }
+    .brand-hero { padding:10px; border-radius:26px; background:var(--light); }
+    .brand-cover { display:block; width:100%; height:auto; }
+    .brand-panel { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:clamp(14px, 3vw, 28px); }
+    .brand-panel h1 { margin:0 0 .25rem; color:var(--navy); font-size:clamp(1.7rem, 3.8vw, 2.8rem); line-height:1.14; }
+    .brand-panel p { margin:0; line-height:1.6; }
+    .brand-panel .portfolio-pill { align-self:center; flex-shrink:0; }
     .portfolio-pill { align-self:flex-start; border:0; border-radius:100px; padding:.55rem 1.2rem; background:var(--pink); color:var(--navy); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
     .portfolio-pill:hover { background:#ffb7d5; }
     .gallery-section { scroll-margin-top:1rem; padding-block:clamp(28px, 5.8vw, 64px); }
@@ -44,10 +45,8 @@
     @media (max-width:570px) {
       .portfolio-frame { width:calc(100% - 28px); }
       .portfolio-nav { min-height:54px; }
-      .brand-hero { min-height:0; grid-template-rows:auto auto; }
-      .brand-cover { position:static; grid-row:1; height:auto; aspect-ratio:16 / 10; }
-      .brand-panel { width:100%; border-radius:0; padding:20px; }
-      .brand-panel p { max-width:initial; }
+      .brand-panel { flex-direction:column; align-items:flex-start; }
+      .brand-panel .portfolio-pill { align-self:flex-start; }
       .artwork-grid { grid-template-columns:1fr; }
     }
   </style>
@@ -61,10 +60,12 @@
     <main>
       <section aria-labelledby="maru-title" id="maru">
         <header class="brand-hero">
-          <img class="brand-cover" src="https://wellodocs.com/portfolio/maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="" fetchpriority="high">
+          <img class="brand-cover" src="maru-facebook-cover.png" width="1876" height="890" alt="ภาพหน้า Facebook ของ MARU Laundry มารุ สะดวกซัก พร้อมภาพปกแคมเปญปีใหม่ โอกาสใหม่" fetchpriority="high" decoding="async">
           <div class="brand-panel">
-            <h1 id="maru-title">MARU Laundry</h1>
-            <p>ออกแบบกราฟิกสำหรับร้านสะดวกซักและแฟรนไชส์</p>
+            <div>
+              <h1 id="maru-title">MARU Laundry</h1>
+              <p>ออกแบบกราฟิกสำหรับร้านสะดวกซักและแฟรนไชส์</p>
+            </div>
             <a class="portfolio-pill" href="#maru-works">ดูผลงาน</a>
           </div>
         </header>
