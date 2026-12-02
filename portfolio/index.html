@@ -19,14 +19,21 @@
       <p>ผลงานกราฟิกและคอนเทนต์จาก Wello by Tuaton Brand Lab</p>
     </header>
 
-    <section class="brand-project" id="cp" aria-labelledby="cp-title">
-      <h2 id="cp-title">CP</h2>
-      <a class="work-cover work-image" href="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png"><img src="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png" alt="ภาพตัวอย่างผลงานแบรนด์ CP" decoding="async"></a>
-    </section>
-
-    <section class="brand-project" id="maru" aria-labelledby="maru-title">
-      <h2 id="maru-title">MARU Laundry</h2>
-      <ul class="work-grid">
+    <section class="brand-project featured-project" id="maru" aria-labelledby="maru-title">
+      <header class="project-hero">
+        <div class="project-hero-copy">
+          <h2 id="maru-title">MARU Laundry</h2>
+          <p>ออกแบบกราฟิกโซเชียลมีเดียสำหรับแนะนำแฟรนไชส์และโปรโมตร้านสะดวกซัก</p>
+          <a class="project-action" href="#maru-work-title">ดูผลงาน MARU</a>
+        </div>
+        <div class="project-hero-media">
+          <a class="work-image" href="maru/images/new-year-franchise.jpg">
+            <img src="maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" fetchpriority="high" decoding="async">
+          </a>
+        </div>
+      </header>
+      <h3 class="work-heading" id="maru-work-title">ผลงานออกแบบ</h3>
+      <ul class="work-grid" id="maru-works">
         <li><a class="work-image" href="maru/images/japanese-style-franchise.jpg"><img src="maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" loading="lazy" decoding="async"></a></li>
         <li><a class="work-image" href="maru/images/wash-dry-franchise.jpg"><img src="maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" loading="lazy" decoding="async"></a></li>
         <li><a class="work-image" href="maru/images/new-generation-franchise.jpg"><img src="maru/images/new-generation-franchise.jpg" width="1040" height="1300" alt="กราฟิกแฟรนไชส์ซักถูกใจคนรุ่นใหม่" loading="lazy" decoding="async"></a></li>
@@ -34,6 +41,12 @@
         <li><a class="work-image" href="maru/images/nakhon-pathom-branch.jpg"><img src="maru/images/nakhon-pathom-branch.jpg" width="1040" height="1300" alt="กราฟิกแนะนำร้านสะดวกซักสาขาถนนจันทรคามพิทักษ์ นครปฐม" loading="lazy" decoding="async"></a></li>
         <li><a class="work-image" href="maru/images/new-year-franchise.jpg"><img src="maru/images/new-year-franchise.jpg" width="1040" height="1300" alt="กราฟิกเปิดแฟรนไชส์ MARU Laundry ต้อนรับปีใหม่" loading="lazy" decoding="async"></a></li>
       </ul>
+      <button class="project-action more-works" type="button" aria-controls="maru-works" aria-expanded="false" hidden>More+</button>
+    </section>
+
+    <section class="brand-project" id="cp" aria-labelledby="cp-title">
+      <h2 id="cp-title">CP</h2>
+      <a class="work-cover work-image" href="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png"><img src="https://static.wixstatic.com/media/13fa08_11f8146726294c6da72463bdbd0f8b6a~mv2.png" alt="ภาพตัวอย่างผลงานแบรนด์ CP" decoding="async"></a>
     </section>
 
     <p class="portfolio-more"><a href="https://rungraweepalawat.wixsite.com/my-site">ดูผลงานแบรนด์อื่นบน Wix</a></p>
@@ -43,6 +56,20 @@
     <img alt="">
   </dialog>
   <script>
+    for (const button of document.querySelectorAll('.more-works')) {
+      const grid = document.getElementById(button.getAttribute('aria-controls'));
+      const extraWorks = Array.from(grid.children).slice(6);
+      if (!extraWorks.length) continue;
+      extraWorks.forEach(work => { work.hidden = true; });
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        extraWorks.forEach(work => { work.hidden = false; });
+        button.setAttribute('aria-expanded', 'true');
+        extraWorks[0].querySelector('a').focus();
+        button.hidden = true;
+      });
+    }
+
     const viewer = document.querySelector('.work-viewer');
     if (typeof viewer.showModal === 'function') {
       const preview = viewer.querySelector('img');

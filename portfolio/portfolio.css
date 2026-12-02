@@ -120,3 +120,117 @@ body.portfolio {
   max-height: 78dvh;
   object-fit: contain;
 }
+
+.featured-project {
+  --project-blue: #022cb7;
+  --project-navy: #08266d;
+  --project-pink: #ffd6e5;
+}
+
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  border-radius: clamp(18px, 3vw, 30px);
+  overflow: hidden;
+  background: var(--project-navy);
+}
+
+.project-hero-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  color: #fff;
+}
+
+.project-hero-copy h2 {
+  color: inherit;
+  font-size: clamp(2rem, 5.2vw, 4.35rem);
+  line-height: 1.12;
+  text-align: left;
+  margin: 0 0 .7rem;
+}
+
+.project-hero-copy p {
+  max-width: 28ch;
+  margin: 0 0 1.4rem;
+}
+
+.project-hero-media {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #e7efff, #d3e0ff 70%, #f8dce9);
+}
+
+.project-hero-media a {
+  display: block;
+  width: min(100%, 265px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgb(8 38 109 / .18);
+}
+
+.project-action {
+  display: inline-block;
+  padding: .55rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--project-pink);
+  color: var(--project-navy);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.project-action:hover {
+  background: #ffbcd7;
+}
+
+.project-action:focus-visible,
+.project-hero-media a:focus-visible {
+  outline: 3px solid #f76595;
+  outline-offset: 4px;
+}
+
+.work-heading {
+  margin: clamp(1.6rem, 4vw, 3rem) 0 1rem;
+  color: var(--project-navy);
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  scroll-margin-top: 1.25rem;
+}
+
+.featured-project .work-grid {
+  gap: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.featured-project .work-grid a {
+  overflow: hidden;
+  border-radius: clamp(12px, 2vw, 20px);
+  background: #edf3ff;
+}
+
+.more-works {
+  display: block;
+  margin: 1.5rem auto 0;
+  background: var(--project-blue);
+  color: #fff;
+}
+
+.more-works:hover {
+  background: var(--project-navy);
+}
+
+.more-works[hidden],
+.work-grid > [hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .project-hero-media a {
+    width: min(100%, 230px);
+  }
+}
