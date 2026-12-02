@@ -32,10 +32,20 @@
     .brand-hero { overflow:hidden; border-radius:clamp(18px, 3vw, 36px); }
     .brand-cover { width:100%; height:auto; }
     .hero-action { display:flex; justify-content:center; margin-top:clamp(16px, 3vw, 30px); }
-    .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:.55rem 1.4rem; border:0; border-radius:999px; background:var(--pink); color:var(--blue); font:inherit; font-size:19px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
+    .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 20px; border:0; border-radius:999px; background:var(--pink); color:var(--blue); font:inherit; font-size:19px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
     .portfolio-pill:hover { background:#ff9abc; }
     .gallery-section { scroll-margin-top:1rem; padding-block:clamp(22px, 4vw, 46px) clamp(36px, 6vw, 76px); }
-    .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(14px, 2vw, 24px); list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
+    .gallery-heading { margin:0 0 clamp(20px, 3vw, 32px); color:var(--blue); font-size:clamp(24px, 2.55vw, 37px); font-weight:600; line-height:1.25; text-align:center; }
+    .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(20px, 3vw, 36px) 0; list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
+    .artwork-grid li { position:relative; min-width:0; }
+    @media (min-width:571px) {
+      .artwork-grid { --artwork-overlap:clamp(10px, 2.1vw, 28px); isolation:isolate; }
+      .artwork-grid li:nth-child(3n + 1) { transform:translateX(var(--artwork-overlap)); }
+      .artwork-grid li:nth-child(3n + 2) { z-index:1; }
+      .artwork-grid li:nth-child(3n + 2) .artwork { box-shadow:0 12px 26px rgb(2 44 183 / .14); }
+      .artwork-grid li:nth-child(3n) { transform:translateX(calc(-1 * var(--artwork-overlap))); }
+      .artwork-grid li:hover, .artwork-grid li:focus-within { z-index:2; }
+    }
     .artwork, .artwork img { display:block; width:100%; border-radius:clamp(16px, 2.1vw, 28px); }
     .artwork { overflow:hidden; background:#edf3ff; }
     .artwork img { height:auto; }
@@ -69,12 +79,13 @@
 </div></header>
   <div class="portfolio-frame">
     <main>
-      <section aria-label="MARU Laundry" id="maru">
+      <section aria-labelledby="maru-brand-title" id="maru">
         <div class="brand-hero">
           <img class="brand-cover" src="maru-facebook-cover.png" width="1876" height="890" alt="ภาพหน้า Facebook ของ MARU Laundry มารุ สะดวกซัก พร้อมภาพปกแคมเปญปีใหม่ โอกาสใหม่" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
+          <h1 class="gallery-heading" id="maru-brand-title">MARU Laundry Brand</h1>
           <ul class="artwork-grid" id="maru-gallery">
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
