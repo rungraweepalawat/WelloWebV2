@@ -1,46 +1,107 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ผลงานออกแบบ MARU | Wello</title>
-  <meta name="description" content="ชมชุดผลงานออกแบบสำหรับแบรนด์ MARU โดย Wello by Tuaton Brand Lab">
-  <link rel="stylesheet" href="../../blog/wello-articles.css">
-  <style>
-    .maru-header { padding-block: clamp(2rem, 6vw, 4.5rem); }
-    .maru-header h1 { margin-block: .65rem .3rem; color: #022cb7; }
-    .maru-header p { margin: 0; line-height: 1.65; }
-    .maru-cover { display: block; width: 100%; height: auto; border-radius: 18px; }
-    .maru-gallery { margin-block: clamp(2rem, 5vw, 4rem); }
-    .maru-gallery h2 { margin-block: 0 1rem; }
-    .maru-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
-    .maru-grid a { display: block; border-radius: 14px; overflow: hidden; background: #fff; }
-    .maru-grid img { display: block; width: 100%; height: auto; }
-    .maru-grid a:focus-visible { outline: 3px solid #022cb7; outline-offset: 4px; }
-    @media (max-width: 760px) { .maru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .maru-grid { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARU | Wello Portfolio</title>
+<style>
+:root{color:#11203a;background:#f2f6fc;font-family:"Leelawadee UI",Tahoma,sans-serif;line-height:1.6;--blue:#07349e;--pink:#ffb7d0}
+*{box-sizing:border-box}
+body{margin:0}
+header{color:white;background:#08266d}
+.frame{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font:bold 32px/1 Arial,sans-serif;letter-spacing:-.05em}
+.wordmark span{color:var(--pink)}
+.top a{color:white;text-decoration:none;font-size:15px}
+.hero{padding:clamp(38px,7vw,90px) 0;background:#e1ebfa}
+.hero-inner{display:grid;grid-template-columns:.65fr 1.35fr;align-items:center;gap:clamp(28px,6vw,84px)}
+.crumb{color:var(--blue);font-size:15px;font-weight:700;margin:0}
+h1{color:var(--blue);font:bold clamp(68px,11vw,148px)/.95 Arial,sans-serif;letter-spacing:-.065em;margin:14px 0}
+.subtitle{font-size:clamp(16px,2vw,22px);margin:0}
+.cover{min-width:0;min-height:230px;aspect-ratio:1.55;border-radius:20px;overflow:hidden;background:#d4e2f8;display:grid;place-items:center}
+.cover img{width:100%;height:100%;aspect-ratio:1.55;object-fit:contain;background:#ccdcf6;display:block}
+.pick{text-align:center;padding:20px}
+.pick p{margin:0 0 .75rem}
+button,.contact{background:var(--blue);color:white;border:0;border-radius:999px;padding:11px 19px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.pick button+button{background:white;color:var(--blue);margin:5px}
+button:focus-visible,a:focus-visible{outline:3px solid #d44587;outline-offset:4px}
+.gallery{padding:clamp(38px,6vw,75px) 0}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h2{margin:0;color:var(--blue);font-size:clamp(25px,4vw,36px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tile{background:white;padding:0;overflow:hidden;border-radius:14px;height:auto;display:grid;place-items:center;aspect-ratio:1.1}
+.tile img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+dialog{width:min(95vw,950px);max-height:95vh;border:0;border-radius:16px;padding:12px;background:white;text-align:right}
+dialog::backdrop{background:#091a35d9}
+dialog img{display:block;max-width:100%;max-height:77vh;margin:8px auto 0;object-fit:contain}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.frame{width:calc(100% - 32px)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.cover{min-height:200px}.gallery-head button{padding:8px 12px;font-size:14px}}
+</style>
 </head>
 <body>
-  <header class="bar"><div><a class="brand" href="../../">wello<span>•</span></a><a href="https://lin.ee/o5zQWMJ">ปรึกษาทาง LINE</a></div></header>
-  <main class="wrap">
-    <div class="maru-header">
-      <nav aria-label="เส้นทางหน้าเว็บ"><a href="../">ผลงานทั้งหมด</a></nav>
-      <h1>MARU</h1>
-      <p>ผลงานออกแบบสำหรับแบรนด์ MARU โดย Wello by Tuaton Brand Lab</p>
-    </div>
-    <img class="maru-cover" src="https://static.wixstatic.com/media/13fa08_7a80d2b34eac4a0fa27de3d33724aee0~mv2.png" alt="ภาพปกผลงานแบรนด์ MARU" width="720" height="333" fetchpriority="high">
-    <section class="maru-gallery" aria-labelledby="maru-works">
-      <h2 id="maru-works">ตัวอย่างผลงาน</h2>
-      <ul class="maru-grid">
-        <li><a href="https://static.wixstatic.com/media/13fa08_2b37ecf1dd6a43c596c23cd483a5f4f9~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_2b37ecf1dd6a43c596c23cd483a5f4f9~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 1" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://static.wixstatic.com/media/13fa08_641ec8ddbb7e423d8fa732fd1ea70e1f~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_641ec8ddbb7e423d8fa732fd1ea70e1f~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 2" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://static.wixstatic.com/media/13fa08_63a543b7ae534bf8b58e4ec961bbdc81~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_63a543b7ae534bf8b58e4ec961bbdc81~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 3" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://static.wixstatic.com/media/13fa08_eea2ce2dca004b97b8b266a6e2f35be3~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_eea2ce2dca004b97b8b266a6e2f35be3~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 4" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://static.wixstatic.com/media/13fa08_ad8ca378f1b849f2a6fbb96425083f85~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_ad8ca378f1b849f2a6fbb96425083f85~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 5" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://static.wixstatic.com/media/13fa08_aac8807bb7e44e8c863c57be0d547254~mv2.jpg"><img src="https://static.wixstatic.com/media/13fa08_aac8807bb7e44e8c863c57be0d547254~mv2.jpg" alt="ผลงานออกแบบ MARU ภาพที่ 6" width="800" height="1000" loading="lazy" decoding="async"></a></li>
-      </ul>
-    </section>
-  </main>
+<header><div class="frame top"><span class="wordmark">wello<span>•</span></span><a href="https://lin.ee/o5zQWMJ">ปรึกษาทาง LINE</a></div></header>
+<main>
+<section class="hero"><div class="frame hero-inner">
+<div><p class="crumb">ผลงานออกแบบ / MARU</p><h1>MARU</h1><p class="subtitle">ผลงานออกแบบสำหรับแบรนด์ MARU</p></div>
+<div class="cover"><div class="pick" id="pick"><p>เลือกโฟลเดอร์หรือภาพของ MARU เพื่อดูตัวอย่างหน้าเว็บ</p><button id="folderButton">เลือกโฟลเดอร์</button><button id="fileButton">เลือกภาพ</button><p id="status" role="status"></p></div><img id="cover" alt="ภาพปกผลงาน MARU" hidden></div>
+</div></section>
+<section class="frame gallery" id="gallery" hidden><div class="gallery-head"><h2>ผลงาน MARU</h2><button id="changeButton">เปลี่ยนโฟลเดอร์</button></div><div class="grid" id="grid"></div></section>
+</main>
+<input type="file" id="folder" webkitdirectory multiple hidden>
+<input type="file" id="files" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" multiple hidden>
+<dialog id="lightbox"><form method="dialog"><button>ปิดภาพ</button></form><img alt="" id="large"></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const folder = byId('folder');
+const files = byId('files');
+const grid = byId('grid');
+const cover = byId('cover');
+const dialog = byId('lightbox');
+const large = byId('large');
+let urls = [];
+byId('folderButton').addEventListener('click', () => folder.click());
+byId('fileButton').addEventListener('click', () => files.click());
+byId('changeButton').addEventListener('click', () => folder.click());
+function loadImages(event) {
+  const images = Array.from(event.target.files).filter(file => /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(file.name));
+  event.target.value = '';
+  if (!images.length) {
+    if (urls.length) return;
+    byId('status').textContent = 'ไม่พบไฟล์ภาพที่เปิดได้ในโฟลเดอร์นี้';
+    return;
+  }
+  images.sort((a,b) => a.name.localeCompare(b.name, 'th', {numeric:true}));
+  urls.forEach(url => URL.revokeObjectURL(url));
+  urls = images.map(file => URL.createObjectURL(file));
+  cover.src = urls[0];
+  cover.hidden = false;
+  byId('pick').hidden = true;
+  byId('gallery').hidden = false;
+  grid.replaceChildren();
+  images.forEach((file, index) => {
+    const tile = document.createElement('button');
+    const image = document.createElement('img');
+    const caption = 'ผลงาน MARU ภาพที่ ' + (index + 1);
+    tile.className = 'tile';
+    image.alt = caption;
+    image.loading = 'lazy';
+    image.src = urls[index];
+    tile.append(image);
+    tile.addEventListener('click', () => {
+      large.src = urls[index];
+      large.alt = caption;
+      dialog.showModal();
+    });
+    grid.append(tile);
+  });
+}
+folder.addEventListener('change', loadImages);
+files.addEventListener('change', loadImages);
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+</script>
 </body>
 </html>
