@@ -7,70 +7,76 @@
   <title>พอร์ตผลงาน MARU Laundry | Wello</title>
   <link rel="stylesheet" href="https://wellodocs.com/blog/wello-articles.css">
   <style>
-    :root { --navy:#08266d; --blue:#022cb7; --pink:#ffd1e4; --light:#edf3ff; }
+    :root { --blue:#022CB7; --pink:#F76595; --ink:#090F22; }
     *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:#fff; color:#152544; font:16px/1.65 "Wello Thai", system-ui, sans-serif; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 "Wello Thai","Leelawadee UI",sans-serif; }
     img { display:block; width:100%; height:auto; }
-    a:focus-visible, button:focus-visible { outline:3px solid #d94182; outline-offset:4px; }
-    .portfolio-frame { width:min(calc(100% - 48px), 1060px); margin-inline:auto; }
-    .portfolio-nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:62px; margin:18px 0 12px; padding:0 clamp(12px, 2.6vw, 26px); border-radius:100px; background:var(--light); }
-    .portfolio-nav a { text-decoration:none; }
-    .wordmark { color:var(--navy); font-size:clamp(1.65rem, 4vw, 2rem); font-weight:800; letter-spacing:-.04em; line-height:1; }
-    .wordmark span { color:#bb2467; }
-    .nav-contact { color:var(--navy); font-size:.9rem; font-weight:700; }
-    .brand-hero { padding:10px; border-radius:26px; background:var(--light); }
-    .brand-cover { display:block; width:100%; height:auto; }
-    .brand-panel { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:clamp(14px, 3vw, 28px); }
-    .brand-panel h1 { margin:0 0 .25rem; color:var(--navy); font-size:clamp(1.7rem, 3.8vw, 2.8rem); line-height:1.14; }
-    .brand-panel p { margin:0; line-height:1.6; }
-    .brand-panel .portfolio-pill { align-self:center; flex-shrink:0; }
-    .portfolio-pill { align-self:flex-start; border:0; border-radius:100px; padding:.55rem 1.2rem; background:var(--pink); color:var(--navy); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
-    .portfolio-pill:hover { background:#ffb7d5; }
-    .gallery-section { scroll-margin-top:1rem; padding-block:clamp(28px, 5.8vw, 64px); }
-    .gallery-heading { margin:0 0 clamp(14px, 2vw, 22px); color:var(--navy); font-size:clamp(1.45rem, 3vw, 2.2rem); line-height:1.35; }
-    .artwork-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(12px, 1.9vw, 20px); list-style:none; padding:0; margin:0; }
-    .artwork, .artwork img { display:block; width:100%; border-radius:22px; }
-    .artwork { overflow:hidden; background:var(--light); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid #ff93b8; outline-offset:4px; }
+
+    .portfolio-site-header.bar { background:var(--blue); color:#fff; }
+    .portfolio-site-header .bar-inner { width:min(1180px, calc(100% - 96px)); max-width:none; min-height:66px; margin:auto; padding:0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .portfolio-site-header a { color:inherit; text-decoration:none; }
+    .portfolio-site-header .brand { display:grid; line-height:1; font-family:Montserrat,sans-serif; }
+    .portfolio-site-header .brand strong { font-size:30px; letter-spacing:-.09em; }
+    .portfolio-site-header .brand strong span { color:var(--pink); }
+    .portfolio-site-header .brand small { font-size:8px; letter-spacing:.08em; margin-top:3px; }
+    .portfolio-site-header .nav-links { display:flex; gap:clamp(16px, 2.8vw, 42px); align-items:center; font-weight:700; font-size:15px; }
+    .portfolio-site-header .nav-links a { white-space:nowrap; }
+    .portfolio-site-header .nav-links a:hover { color:#ff9abc; }
+    .portfolio-site-header .line { background:var(--pink); color:#171427; border-radius:999px; padding:10px 19px; white-space:nowrap; font-weight:700; font-size:14px; }
+    .portfolio-site-header .line:hover { background:#f9d7e3; }
+    .portfolio-site-header .menu { display:none; }
+    .portfolio-site-header .menu summary::-webkit-details-marker { display:none; }
+
+    .portfolio-frame { width:min(calc(100% - 64px), 1320px); margin-inline:auto; padding-top:clamp(18px, 3vw, 36px); }
+    .brand-hero { overflow:hidden; border-radius:clamp(18px, 3vw, 36px); }
+    .brand-cover { width:100%; height:auto; }
+    .hero-action { display:flex; justify-content:center; margin-top:clamp(16px, 3vw, 30px); }
+    .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:.55rem 1.4rem; border:0; border-radius:999px; background:var(--pink); color:var(--blue); font:inherit; font-size:19px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
+    .portfolio-pill:hover { background:#ff9abc; }
+    .gallery-section { scroll-margin-top:1rem; padding-block:clamp(36px, 6vw, 76px); }
+    .gallery-heading { text-align:center; margin:0 0 clamp(22px, 3.4vw, 38px); color:var(--blue); font-size:clamp(1.65rem, 4vw, 3rem); line-height:1.2; }
+    .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(14px, 2vw, 24px); list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
+    .artwork, .artwork img { display:block; width:100%; border-radius:clamp(16px, 2.1vw, 28px); }
+    .artwork { overflow:hidden; background:#edf3ff; }
     .artwork img { height:auto; }
-    .more-works { display:block; margin:24px auto 0; background:var(--blue); color:#fff; }
-    .more-works:hover { background:var(--navy); }
+    .more-works { display:flex; width:max-content; margin:24px auto 0; }
     [hidden] { display:none !important; }
-    .viewer { width:min(94vw, 900px); max-height:94dvh; padding:10px; border:0; border-radius:20px; color:var(--navy); }
+    .viewer { width:min(94vw, 900px); max-height:94dvh; padding:10px; border:0; border-radius:20px; color:var(--ink); }
     .viewer::backdrop { background:rgb(5 18 48 / .85); }
     .viewer form { display:flex; justify-content:flex-end; margin-bottom:8px; }
     .viewer img { max-height:78vh; max-height:78dvh; object-fit:contain; }
-    @media (max-width:750px) {
-      .artwork-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    @media (max-width:760px) {
+      .portfolio-site-header .bar-inner { width:calc(100% - 36px); min-height:64px; gap:10px; }
+      .portfolio-site-header .nav-links { display:none; }
+      .portfolio-site-header .line { margin-left:auto; display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; font-size:13px; }
+      .portfolio-site-header .menu { display:block; position:relative; z-index:5; }
+      .portfolio-site-header .menu summary { display:grid; place-items:center; min-width:44px; min-height:44px; cursor:pointer; list-style:none; border:1px solid #fff6; border-radius:7px; padding:7px 10px; }
+      .portfolio-site-header .menu nav { position:absolute; right:0; top:calc(100% + 4px); min-width:185px; padding:10px; background:#101525; border-radius:8px; box-shadow:0 8px 22px #0005; }
+      .portfolio-site-header .menu nav a { display:block; padding:8px; }
+      .portfolio-frame { width:calc(100% - 32px); }
     }
     @media (max-width:570px) {
-      .portfolio-frame { width:calc(100% - 28px); }
-      .portfolio-nav { min-height:54px; }
-      .brand-panel { flex-direction:column; align-items:flex-start; }
-      .brand-panel .portfolio-pill { align-self:flex-start; }
       .artwork-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
 <body>
+  <header class="bar portfolio-site-header"><div class="bar-inner">
+<a class="brand" href="../#home" aria-label="Wello หน้าหลัก"><strong>wello<span>•</span></strong><small>BY TUATON BRAND LAB</small></a>
+<nav class="nav-links" aria-label="เมนูหลัก"><a href="../#services">บริการ</a><a href="https://rungraweepalawat.wixsite.com/my-site">ผลงาน</a><a href="../#monthly-services">แพ็กเกจรายเดือน</a><a href="../#articles">บทความ</a><a href="../#tuaton-belief-title">เกี่ยวกับเรา</a></nav>
+<a class="line" href="https://lin.ee/o5zQWMJ">ปรึกษาทาง LINE</a>
+<details class="menu"><summary aria-label="เมนูหลัก">☰</summary><nav aria-label="เมนูมือถือ"><a href="../#services">บริการ</a><a href="https://rungraweepalawat.wixsite.com/my-site">ผลงาน</a><a href="../#monthly-services">แพ็กเกจรายเดือน</a><a href="../#articles">บทความ</a><a href="../#tuaton-belief-title">เกี่ยวกับเรา</a></nav></details>
+</div></header>
   <div class="portfolio-frame">
-    <header class="portfolio-nav">
-      <a class="wordmark" href="https://wellodocs.com/" aria-label="หน้าแรก Wello">wello<span>•</span></a>
-      <a class="nav-contact" href="https://lin.ee/o5zQWMJ">ปรึกษางานทาง LINE</a>
-    </header>
     <main>
       <section aria-labelledby="maru-title" id="maru">
-        <header class="brand-hero">
+        <div class="brand-hero">
           <img class="brand-cover" src="maru-facebook-cover.png" width="1876" height="890" alt="ภาพหน้า Facebook ของ MARU Laundry มารุ สะดวกซัก พร้อมภาพปกแคมเปญปีใหม่ โอกาสใหม่" fetchpriority="high" decoding="async">
-          <div class="brand-panel">
-            <div>
-              <h1 id="maru-title">MARU Laundry</h1>
-              <p>ออกแบบกราฟิกสำหรับร้านสะดวกซักและแฟรนไชส์</p>
-            </div>
-            <a class="portfolio-pill" href="#maru-works">ดูผลงาน</a>
-          </div>
-        </header>
+        </div>
+        <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
-          <h2 class="gallery-heading">ผลงานออกแบบ MARU Laundry</h2>
+          <h1 class="gallery-heading" id="maru-title">ผลงาน MARU Laundry</h1>
           <ul class="artwork-grid" id="maru-gallery">
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
