@@ -34,8 +34,7 @@
     .hero-action { display:flex; justify-content:center; margin-top:clamp(16px, 3vw, 30px); }
     .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:.55rem 1.4rem; border:0; border-radius:999px; background:var(--pink); color:var(--blue); font:inherit; font-size:19px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
     .portfolio-pill:hover { background:#ff9abc; }
-    .gallery-section { scroll-margin-top:1rem; padding-block:clamp(36px, 6vw, 76px); }
-    .gallery-heading { text-align:center; margin:0 0 clamp(22px, 3.4vw, 38px); color:var(--blue); font-size:clamp(1.65rem, 4vw, 3rem); line-height:1.2; }
+    .gallery-section { scroll-margin-top:1rem; padding-block:clamp(22px, 4vw, 46px) clamp(36px, 6vw, 76px); }
     .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(14px, 2vw, 24px); list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
     .artwork, .artwork img { display:block; width:100%; border-radius:clamp(16px, 2.1vw, 28px); }
     .artwork { overflow:hidden; background:#edf3ff; }
@@ -70,13 +69,12 @@
 </div></header>
   <div class="portfolio-frame">
     <main>
-      <section aria-labelledby="maru-title" id="maru">
+      <section aria-label="MARU Laundry" id="maru">
         <div class="brand-hero">
           <img class="brand-cover" src="maru-facebook-cover.png" width="1876" height="890" alt="ภาพหน้า Facebook ของ MARU Laundry มารุ สะดวกซัก พร้อมภาพปกแคมเปญปีใหม่ โอกาสใหม่" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
-          <h1 class="gallery-heading" id="maru-title">ผลงาน MARU Laundry</h1>
           <ul class="artwork-grid" id="maru-gallery">
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
