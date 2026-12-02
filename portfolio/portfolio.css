@@ -1,0 +1,104 @@
+body.portfolio {
+  background: #fff;
+}
+
+.portfolio-wrap {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.portfolio-intro,
+.brand-project-detail > header {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.portfolio-intro h1,
+.brand-project h1,
+.brand-project h2 {
+  color: #08266d;
+  margin: 0 0 .5rem;
+}
+
+.portfolio-intro p,
+.brand-project-detail > header p {
+  margin: 0;
+  color: #43516b;
+}
+
+.brand-project {
+  scroll-margin-top: 1.25rem;
+}
+
+.brand-project + .brand-project {
+  margin-top: clamp(2.75rem, 7vw, 6rem);
+  border-top: 1px solid #dce6f7;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.brand-project h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.brand-project h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-project h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.portfolio-back {
+  margin-bottom: 1.25rem;
+}
+
+.work-cover {
+  display: block;
+  width: min(100%, 720px);
+  margin-inline: auto;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.5vw, 1rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.work-grid a {
+  display: block;
+}
+
+.work-grid img,
+.work-cover img {
+  height: auto;
+}
+
+.portfolio-more {
+  margin: 2.5rem 0 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .portfolio-wrap {
+    width: calc(100% - 32px);
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
