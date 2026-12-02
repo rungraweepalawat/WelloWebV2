@@ -37,16 +37,18 @@
     .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border:1px solid var(--pink); border-radius:999px; background:var(--pink); color:#10152d; font:inherit; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
     .portfolio-pill:hover { background:#ff9abe; border-color:#ff9abe; }
     .gallery-section { scroll-margin-top:1rem; padding-block:clamp(22px, 4vw, 46px) clamp(36px, 6vw, 76px); }
-    .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(20px, 3vw, 36px) 0; list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
-    .artwork-grid li { position:relative; min-width:0; }
-    @media (min-width:571px) {
-      .artwork-grid { --artwork-overlap:clamp(10px, 2.1vw, 28px); isolation:isolate; }
-      .artwork-grid li:nth-child(3n + 1) { transform:translateX(var(--artwork-overlap)); }
-      .artwork-grid li:nth-child(3n + 2) { z-index:1; }
-      .artwork-grid li:nth-child(3n + 2) .artwork { box-shadow:0 12px 26px rgb(2 44 183 / .14); }
-      .artwork-grid li:nth-child(3n) { transform:translateX(calc(-1 * var(--artwork-overlap))); }
-      .artwork-grid li:hover, .artwork-grid li:focus-within { z-index:2; }
+    .artwork-viewport {
+      --artwork-width:clamp(220px, 31vw, 350px);
+      width:min(100%, 1100px);
+      margin-inline:auto;
+      padding:6px 0 12px;
+      overflow-x:auto;
+      scrollbar-width:thin;
+      scrollbar-color:#a3b3e4 transparent;
     }
+    .artwork-track { display:flex; width:max-content; }
+    .artwork-grid { display:flex; align-items:center; flex:none; list-style:none; margin:0; padding:0; }
+    .artwork-grid li { flex:0 0 var(--artwork-width); width:var(--artwork-width); padding-inline:clamp(6px, .8vw, 10px); }
     .artwork, .artwork img { display:block; width:100%; border-radius:clamp(16px, 2.1vw, 28px); }
     .artwork { overflow:hidden; background:#edf3ff; }
     .artwork img { height:auto; }
@@ -67,33 +69,10 @@
       .portfolio-frame { width:calc(100% - 32px); }
     }
     @media (max-width:570px) {
-      .artwork-grid { grid-template-columns:1fr; }
+      .artwork-viewport { --artwork-width:min(78vw, 350px); }
     }
     @media (max-width:390px) {
       .portfolio-pill { padding-inline:14px; font-size:13px; }
-    }
-    .artwork-viewport { width:min(100%, 1100px); margin-inline:auto; }
-    .artwork-copy, .motion-control { display:none; }
-    @keyframes scroll-artwork-right {
-      from { transform:translateX(-50%); }
-      to { transform:translateX(0); }
-    }
-    @media (prefers-reduced-motion:no-preference) {
-      .has-motion:not(.is-expanded) .motion-control { display:flex; width:max-content; margin:18px auto 0; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-viewport { overflow:hidden; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-track { display:flex; width:200%; animation:scroll-artwork-right 36s linear infinite; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-grid { flex:0 0 50%; width:50%; margin:0; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-copy { display:grid; }
-      .has-motion.is-paused .artwork-track,
-      body:has(.viewer[open]) .artwork-track { animation-play-state:paused; }
-    }
-    @media (hover:hover) {
-      .artwork-viewport:hover .artwork-track { animation-play-state:paused; }
-    }
-    @media (max-width:570px) and (prefers-reduced-motion:no-preference) {
-      .has-motion:not(.is-still, .is-expanded) .artwork-track { width:1200%; animation-duration:72s; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-grid { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:0; }
-      .has-motion:not(.is-still, .is-expanded) .artwork-grid li { padding-inline:8px; }
     }
   </style>
 </head>
@@ -112,7 +91,7 @@
         </div>
         <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
-          <div class="artwork-viewport">
+          <div class="artwork-viewport" role="region" aria-label="ภาพผลงาน MARU แบบเลื่อนแนวนอน" tabindex="0">
             <div class="artwork-track">
               <ul class="artwork-grid" id="maru-gallery">
                 <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
@@ -124,7 +103,6 @@
               </ul>
             </div>
           </div>
-          <button class="portfolio-pill motion-control" type="button" aria-controls="maru-gallery" hidden>หยุดเลื่อนภาพ</button>
           <button class="portfolio-pill more-works" type="button" aria-controls="maru-gallery" aria-expanded="false" hidden>More+</button>
         </div>
       </section>
@@ -145,39 +123,73 @@
         button.closest('.gallery-section').classList.add('is-expanded');
         extra.forEach(item => { item.hidden = false; });
         button.setAttribute('aria-expanded', 'true');
-        extra[0].querySelector('a').focus();
+        requestAnimationFrame(() => extra[0].querySelector('a').focus());
         button.hidden = true;
       });
     }
 
-    const gallery = document.querySelector('.gallery-section');
-    const motion = gallery.querySelector('.motion-control');
-    const track = gallery.querySelector('.artwork-track');
+    const viewport = document.querySelector('.artwork-viewport');
+    const track = viewport.querySelector('.artwork-track');
     const original = track.querySelector('.artwork-grid');
-    const copy = original.cloneNode(true);
-    copy.removeAttribute('id');
-    copy.classList.add('artwork-copy');
-    copy.setAttribute('aria-hidden', 'true');
-    copy.querySelectorAll('li:nth-child(n + 7)').forEach(item => item.remove());
-    copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-    track.prepend(copy);
-
-    gallery.classList.add('has-motion');
-    motion.hidden = false;
-    motion.addEventListener('click', () => {
-      const wasStopped = gallery.classList.contains('is-paused') || gallery.classList.contains('is-still');
-      gallery.classList.remove('is-still');
-      gallery.classList.toggle('is-paused', !wasStopped);
-      motion.textContent = wasStopped ? 'หยุดเลื่อนภาพ' : 'เล่นต่อ';
-    });
-    original.addEventListener('focusin', event => {
-      if (event.target.matches(':focus-visible')) {
-        gallery.classList.add('is-still');
-        motion.textContent = 'เล่นต่อ';
-      }
-    });
-
     const viewer = document.querySelector('.viewer');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!reduceMotion.matches) {
+      const copy = original.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('li:nth-child(n + 7)').forEach(item => item.remove());
+      copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+      const endCopy = copy.cloneNode(true);
+      track.prepend(copy);
+      track.append(endCopy);
+      viewport.scrollLeft = copy.offsetWidth;
+
+      let previousFrame = performance.now();
+      let resumeAt = previousFrame + 1300;
+      let distance = 0;
+      let pointerDown = false;
+      let hover = false;
+      const hold = () => { resumeAt = performance.now() + 3500; };
+      viewport.addEventListener('wheel', hold, { passive:true });
+      viewport.addEventListener('pointerenter', event => { hover = event.pointerType === 'mouse'; });
+      viewport.addEventListener('pointerleave', () => { hover = false; });
+      viewport.addEventListener('pointerdown', () => { pointerDown = true; });
+      const release = () => {
+        if (pointerDown) hold();
+        pointerDown = false;
+      };
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
+
+      const step = now => {
+        const elapsed = Math.min(now - previousFrame, 100);
+        previousFrame = now;
+        if (viewport.closest('.is-expanded')) {
+          const position = Math.max(0, viewport.scrollLeft - copy.offsetWidth);
+          copy.remove();
+          endCopy.remove();
+          viewport.scrollLeft = position;
+          return;
+        }
+        if (now >= resumeAt && !hover && !pointerDown && !viewer.open &&
+            !viewport.matches(':focus-within') && !reduceMotion.matches) {
+          distance += elapsed * .01;
+          const pixels = Math.floor(distance);
+          if (pixels) {
+            const width = copy.offsetWidth;
+            let position = viewport.scrollLeft - pixels;
+            if (position < 0) position += width;
+            if (position >= width * 2) position -= width;
+            viewport.scrollLeft = position;
+            distance -= pixels;
+          }
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
     if (typeof viewer.showModal === 'function') {
       const image = viewer.querySelector('img');
       for (const link of document.querySelectorAll('.artwork')) {
