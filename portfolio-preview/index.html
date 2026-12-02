@@ -32,11 +32,11 @@
     .portfolio-frame { width:min(calc(100% - 64px), 1320px); margin-inline:auto; padding-top:clamp(18px, 3vw, 36px); }
     .brand-hero { overflow:hidden; border-radius:clamp(18px, 3vw, 36px); }
     .brand-cover { width:100%; height:auto; }
-    .hero-action { display:flex; justify-content:center; margin-top:clamp(16px, 3vw, 30px); }
+    .hero-action { position:relative; z-index:1; display:flex; justify-content:center; width:max-content; max-width:100%; margin:-22px auto 0; }
+    .hero-action .portfolio-pill { box-shadow:0 8px 20px rgb(16 21 45 / .22); }
     .portfolio-pill { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border:1px solid var(--pink); border-radius:999px; background:var(--pink); color:#10152d; font:inherit; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
     .portfolio-pill:hover { background:#ff9abe; border-color:#ff9abe; }
     .gallery-section { scroll-margin-top:1rem; padding-block:clamp(22px, 4vw, 46px) clamp(36px, 6vw, 76px); }
-    .gallery-heading { margin:0 0 clamp(20px, 3vw, 32px); color:var(--blue); font-size:clamp(24px, 2.55vw, 37px); font-weight:600; line-height:1.25; text-align:center; }
     .artwork-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); align-items:center; gap:clamp(20px, 3vw, 36px) 0; list-style:none; width:min(100%, 1100px); padding:0; margin:0 auto; }
     .artwork-grid li { position:relative; min-width:0; }
     @media (min-width:571px) {
@@ -83,13 +83,12 @@
 </div></header>
   <div class="portfolio-frame">
     <main>
-      <section aria-labelledby="maru-brand-title" id="maru">
+      <section aria-label="MARU Laundry" id="maru">
         <div class="brand-hero">
           <img class="brand-cover" src="maru-facebook-cover.png" width="1876" height="890" alt="ภาพหน้า Facebook ของ MARU Laundry มารุ สะดวกซัก พร้อมภาพปกแคมเปญปีใหม่ โอกาสใหม่" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-action"><a class="portfolio-pill" href="#maru-works">ดูผลงานเพิ่มเติม</a></div>
         <div class="gallery-section" id="maru-works">
-          <h1 class="gallery-heading" id="maru-brand-title">MARU Laundry Brand</h1>
           <ul class="artwork-grid" id="maru-gallery">
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/japanese-style-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ MARU Laundry สไตล์ญี่ปุ่น" decoding="async"></a></li>
         <li><a class="artwork" href="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg"><img src="https://wellodocs.com/portfolio/maru/images/wash-dry-franchise.jpg" width="1040" height="1300" alt="กราฟิกแนะนำแฟรนไชส์ซักอบครบวงจร" decoding="async"></a></li>
