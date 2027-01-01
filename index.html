@@ -3,6 +3,7 @@
 <html lang="th">
 <head>
 <script src="/consent.js"></script>
+<script src="/protect.js"></script>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BB79S5X"></script>
 <script>
@@ -1399,10 +1400,17 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 #highlight small{display:block;color:#FAD46C;font-weight:600;letter-spacing:.14em;font-size:12px}
 #highlight h2{color:#fff;margin:8px 0 6px;font-size:clamp(23px,3vw,38px);line-height:1.4}#highlight h2 em{font-style:normal;color:#ff9abb}
 #highlight p{max-width:620px;margin:0 auto 22px;color:#dbe5ff;font-size:clamp(14px,1.2vw,17px);line-height:1.7}
-#highlight .feature{padding:0!important;border:0!important;background:#000!important;display:block!important;min-height:0!important;position:relative;max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#highlight .feature{padding:0!important;border:0!important;background:#000!important;display:block!important;min-height:0!important;position:relative;max-width:720px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #highlight video{display:block;width:100%!important;height:auto!important;margin:0!important;padding:0!important;aspect-ratio:16/9;background:#000}
 #highlight .sound{position:absolute;top:10px;right:10px;min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:#F76595;color:#061329;font-weight:600;font-size:13px;cursor:pointer}#highlight .sound[hidden]{display:none}
 #highlight .go{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:8px 26px;border-radius:999px;background:#F76595;color:#061329;font-weight:600;text-decoration:none}
+</style>
+<style id="home-highlight-button">
+#highlight a.go{position:relative;overflow:hidden;gap:14px;margin-top:28px;min-height:56px;padding:6px 8px 6px 30px;font-size:17px;color:#fff!important;background:linear-gradient(100deg,#F76595,#ff8a6b 55%,#F76595);background-size:220% 100%;box-shadow:0 12px 30px rgba(247,101,149,.45);transition:transform .25s,box-shadow .25s;animation:go-flow 5s ease-in-out infinite}
+#highlight a.go span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#022CB7;font-size:20px;animation:go-nudge 1.6s ease-in-out infinite}
+#highlight a.go:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(247,101,149,.6)}
+@keyframes go-flow{50%{background-position:100% 0}}@keyframes go-nudge{50%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){#highlight a.go,#highlight a.go span{animation:none}}
 </style>
 </head>
 <body>
@@ -1469,7 +1477,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:#f7f9ff;colo
 <h2 id="highlight-title">ทุกงานเริ่มจาก<em>ความคิดของคน</em></h2>
 <p>ครีเอทีฟและนักออกแบบของเราคิดคอนเซปต์ เล่าเรื่อง และใส่ใจทุกรายละเอียด ให้ตรงกับแบรนด์ของคุณ</p>
 <div class="feature"><video data-autoplay controls playsinline preload="none" poster="portfolio/viriyah/main.webp" aria-label="โฆษณา V-Travel Comprehensive ของวิริยะประกันภัย"><source src="portfolio/viriyah/main.mp4" type="video/mp4"></video><button type="button" class="sound" hidden>🔊 แตะเพื่อเปิดเสียง</button></div>
-<a class="go" href="/portfolio/">ดูผลงานทั้งหมด</a>
+<a class="go" href="/portfolio/">ดูผลงานทั้งหมด <span aria-hidden="true">→</span></a>
 </section>
 <section class="services" id="services" aria-labelledby="all-services-title">
 <div class="wrap wello-release-section-head"><h2 id="all-services-title">บริการออกแบบและคอนเทนต์</h2><button class="service-motion-toggle" type="button" aria-controls="service-track" hidden>หยุดเลื่อน</button></div>

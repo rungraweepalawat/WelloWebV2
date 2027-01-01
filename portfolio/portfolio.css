@@ -84,3 +84,4 @@ footer{background:var(--blue);color:#fff;padding:28px 0;font-size:12px}
 .feature video{display:block;width:100%;aspect-ratio:16/9}
 .sound{position:absolute;top:10px;right:10px;min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:var(--pink);color:var(--navy);font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 6px 18px rgba(6,19,41,.35)}.sound[hidden]{display:none}
 .page.after-video{margin-top:12px}
+.feature{max-width:620px}.video-below{margin-top:12px;position:relative;z-index:2}
