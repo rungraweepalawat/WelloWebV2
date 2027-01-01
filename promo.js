@@ -22,7 +22,7 @@
     var box = document.createElement('aside');
     box.id = 'wello-promo';
     box.setAttribute('aria-label', 'โปรโมชั่น Landing Page');
-    box.innerHTML = '<a href="/landing-page/"><span class="t">โปรวันปีใหม่</span><strong>รับทำ Landing Page</strong><span class="p"><s>7,900</s><em>4,999</em> บาท</span><span class="go">ดูแพ็กเกจ</span></a><button type="button" aria-label="ปิดโปรโมชั่น">×</button>';
+    box.innerHTML = '<a href="/landing-page/"><span class="t">โปรโมชันต้อนรับปีใหม่</span><strong>รับทำ Landing Page</strong><span class="p"><s>7,900</s><em>4,999</em> บาท</span><span class="go">ดูแพ็กเกจ</span></a><button type="button" aria-label="ปิดโปรโมชั่น">×</button>';
     box.querySelector('button').onclick = function () {
       try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
       box.remove();
