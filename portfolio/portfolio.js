@@ -17,3 +17,20 @@ st.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0]
 st.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)show(i+(d<0?1:-1))},{passive:true});
 })();
 document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+/* Featured video: plays when scrolled into view, with sound where the browser allows it. */
+(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('video[data-autoplay]').forEach(function(v){
+ var btn=v.parentNode.querySelector('.sound'),visible=false,userPaused=false,autoPausing=false,blocked=false;
+ function unmute(){if(!blocked)return;blocked=false;v.muted=false;btn.hidden=true;if(visible&&!userPaused)v.play()}
+ function start(){v.muted=blocked=false;btn.hidden=true;var p=v.play();if(p)p.catch(function(){if(!visible)return;v.muted=blocked=true;v.play().then(function(){btn.hidden=false}).catch(function(){})})}
+ new IntersectionObserver(function(es){visible=es[0].intersectionRatio>=.5;
+  if(visible){if(!userPaused&&v.paused)start()}else if(!v.paused){autoPausing=true;v.pause()}},{threshold:[0,.5]}).observe(v);
+ v.addEventListener('pause',function(){if(!autoPausing&&visible&&!v.ended)userPaused=true;autoPausing=false});
+ v.addEventListener('play',function(){userPaused=false});
+ v.addEventListener('ended',function(){userPaused=true});
+ v.addEventListener('volumechange',function(){if(!v.muted){blocked=false;btn.hidden=true}});
+ btn.addEventListener('click',unmute);
+ ['click','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(e.target!==v)unmute()})});
+});
+})();
